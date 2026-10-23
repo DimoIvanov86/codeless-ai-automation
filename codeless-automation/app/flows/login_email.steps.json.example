@@ -1,0 +1,27 @@
+{
+  "test_case": "login_email",
+  "title": "Shared flow: sign in with e-mail and land on the home screen",
+  "platform": "<ios|android>",
+  "_note": "Template. Copy to app/flows/<platform>/login_email.steps.json, set `platform`, and rewrite the steps for your app's sign-in screens. Specs call it as {\"flow\": \"login_email\"}; it replays as its own journal (device_ops.run_flow) as the calling test's account, because the journal holds only {{ACCOUNT_EMAIL}}/{{ACCOUNT_PASS}}. Every caller relies on it ending signed in on the home screen with nothing covering it, so assert that in the last step. Once the file exists, every spec whose account is a login must start with this flow (ai_config.required_flow); a spec whose subject is the sign-in screens sets the note \"_tests_login\": true instead. A register flow works the same way under the name register_email.",
+  "account": {
+    "name": "main"
+  },
+  "steps": [
+    {
+      "action": "Launch the app on a fresh install. Accept the first-launch system permission dialogs with the alert handler.",
+      "expected": "The signed-out start screen: the sign-in button is present."
+    },
+    {
+      "action": "Tap the sign-in button. Type '{{ACCOUNT_EMAIL}}' into the e-mail field (name it by its placeholder and type textField) and tap 'Next'.",
+      "expected": "The password screen: the password field (type secureTextField) is present."
+    },
+    {
+      "action": "Type '{{ACCOUNT_PASS}}' into the password field (by its placeholder, type secureTextField) and tap the sign-in button.",
+      "expected": "The credentials are accepted: the password field is gone (should_exist false) and no error is shown."
+    },
+    {
+      "action": "Close anything that covers the home screen, only if it appears (list your app's post-login dialogs; add each to app/popups.py so its close is recorded optional).",
+      "expected": "Pass only if the home screen's landmark (its selected tab or title) is present with nothing on top. Fail if a sign-in screen or a credentials error is shown."
+    }
+  ]
+}
