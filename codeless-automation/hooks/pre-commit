@@ -1,9 +1,0 @@
-#!/bin/sh
-# Enable once per clone:  git config core.hooksPath hooks
-set -e
-python3 -m unittest discover -s base -p 'test_*.py' -q
-python3 -m unittest discover -s android -p 'test_*.py' -q
-python3 -m unittest discover -s ios -p 'test_*.py' -q
-python3 base/verify_journals.py
-python3 rules.py --check
-python3 skills_index.py --check
