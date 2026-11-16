@@ -1,0 +1,8 @@
+#!/bin/sh
+# Enable once per clone:  git config core.hooksPath hooks
+set -e
+sh hooks/unit_tests.sh
+python3 base/verify_journals.py
+python3 rules.py --check
+python3 skills_index.py --check
+python3 hooks/lint_gate.py

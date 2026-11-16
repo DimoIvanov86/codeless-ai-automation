@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Shim so you can type `qa …` instead of `python3 qa.py …`.
+# Symlink qa somewhere on PATH: ln -s "$PWD/qa" /usr/local/bin/qa
+src="$0"
+while [ -L "$src" ]; do
+  dir="$(cd "$(dirname "$src")" && pwd)"
+  src="$(readlink "$src")"
+  case "$src" in /*) ;; *) src="$dir/$src" ;; esac
+done
+exec python3 "$(cd "$(dirname "$src")" && pwd)/qa.py" "$@"

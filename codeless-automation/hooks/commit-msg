@@ -1,0 +1,14 @@
+#!/bin/sh
+# Warns, never blocks: a commit whose message calls it a fix but that adds far more code than it removes. The slop
+# grew this way, one "small fix" at a time added to whichever function was nearest. The warning is a prompt to ask
+# whether the fix belongs in a function of its own, or somewhere else.
+msg_file="$1"
+grep -v '^#' "$msg_file" | grep -qiE '\bfix' || exit 0
+counts=$(git diff --cached --numstat -- '*.py' | awk '{a += $1; d += $2} END {print a + 0, d + 0}')
+added=${counts% *}
+removed=${counts#* }
+if [ "$added" -ge 150 ] && [ "$added" -gt $((removed * 3)) ]; then
+    echo "commit-msg: warning — this \"fix\" adds $added lines of Python and removes $removed."
+    echo "            Does it belong in a function of its own, or in the shared module? (not blocking)"
+fi
+exit 0

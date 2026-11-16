@@ -1,0 +1,16 @@
+# Screenshot downscaling in the device backends (iOS and Android).
+Pillow>=10.0.0
+# The MCP device tool server. 2.x renamed FastMCP; the backends import either. Capped below 3 because an import
+# failure in the backend subprocess would leave the mint agent without tools.
+mcp>=1.2.0,<3
+
+# The pre-commit lint gate (hooks/lint_gate.py). Pinned: the gate uses preview rules, and a newer ruff could find different things.
+ruff==0.17.3
+vulture==2.16
+
+# Not installable with pip — install once per machine:
+#   brew install libimobiledevice     # iproxy + idevice_id (iOS USB forward + device discovery)
+#   Xcode + xcode-select --install    # xcodebuild, xcrun devicectl
+#   Android platform-tools            # adb
+#   the `claude` CLI                  # https://claude.com/claude-code (minting only; replay needs no model)
+# `python3 qa.py doctor` checks all of them.

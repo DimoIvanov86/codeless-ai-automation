@@ -1,0 +1,23 @@
+{
+  "test_case": "searchArticle",
+  "title": "Search for an article and open it",
+  "platform": "android",
+  "account": {
+    "mode": "none"
+  },
+  "_note": "Example spec for the Wikipedia app. The ids below are unverified (written without a phone). Before the first mint, open the app on a phone (drive-android-server skill), read the real ids off the screen and correct the steps; the mint agent copies ids from the live screen anyway, so a wrong id here costs a retry, not a wrong journal. Expected Wikipedia ids: the search bar 'search_container', the field 'search_src_text', result rows 'page_list_item_title', the article title 'view_page_title_text'.",
+  "steps": [
+    {
+      "action": "Launch the app and tap 'Skip' on the onboarding screen (fragment_onboarding_skip_button).",
+      "expected": "The Explore feed is shown: the search bar 'search_container' is present."
+    },
+    {
+      "action": "Tap the search bar 'search_container' and type 'Appium' into the search field (search_src_text).",
+      "expected": "Search results are listed: at least one result row 'page_list_item_title' is present."
+    },
+    {
+      "action": "Tap the first result row (page_list_item_title, index 0).",
+      "expected": "The article opens: its title (view_page_title_text, or the article header text) has label containing 'Appium'."
+    }
+  ]
+}
