@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# run output and caches
+output/
+.cache/
+.mcp.runtime*.json
+
+# journals: drafts, rejected heals and unproven candidates are local only
+journals/**/.tmp/
+journals/**/.rejected/
+journals/**/.candidates/
+journals/**/.*.merged.jsonl
+
+# app builds
+app/*.ipa
+app/*.apk
+
+# lock beside the model-tier pins
+base/model_prefs.lock
